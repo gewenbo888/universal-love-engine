@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #0d0710;
+  --love: #ff5d7d;
+  --warmth: #f6b352;
+  --trust: #3fceac;
+  --bond: #a98bf5;
+  --rift: #6b7a9a;
+  --bone: #fdf4f1;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--bone);
+}
+
+body {
+  background-color: #0b0610;
+  background-image:
+    radial-gradient(ellipse 1200px 640px at 12% -6%, rgba(255, 93, 125, 0.16), transparent 60%),
+    radial-gradient(ellipse 1000px 560px at 88% 2%, rgba(246, 179, 82, 0.11), transparent 62%),
+    radial-gradient(ellipse 1100px 620px at 82% 96%, rgba(169, 139, 245, 0.13), transparent 60%),
+    radial-gradient(ellipse 1000px 560px at 14% 110%, rgba(63, 206, 172, 0.09), transparent 60%);
+  font-family: "Spectral", ui-serif, Georgia, serif;
+  letter-spacing: 0.004em;
+}
+
+::selection {
+  background: rgba(255, 93, 125, 0.4);
+  color: #fff4f6;
+}
+
+/* ---------- type ---------- */
+.display { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 500; }
+.zh { font-family: "Noto Serif SC", serif; }
+.label-mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.64rem;
+  color: #fac97c;
+}
+
+/* ---------- luminous text ---------- */
+.glow-text {
+  color: #ffb1c2;
+  text-shadow: 0 0 18px rgba(255, 93, 125, 0.6), 0 0 54px rgba(246, 179, 82, 0.32);
+}
+.love-text {
+  color: #ffb1c2;
+  text-shadow: 0 0 18px rgba(255, 93, 125, 0.55);
+}
+.warmth-text {
+  color: #ffe1ab;
+  text-shadow: 0 0 18px rgba(246, 179, 82, 0.55);
+}
+.trust-text {
+  color: #a3ebda;
+  text-shadow: 0 0 18px rgba(63, 206, 172, 0.5);
+}
+.bond-text {
+  color: #d8cbfb;
+  text-shadow: 0 0 18px rgba(169, 139, 245, 0.55);
+}
+.rift-text {
+  color: #aab4c9;
+  text-shadow: 0 0 18px rgba(107, 122, 154, 0.45);
+}
+
+/* ---------- warm translucent card ---------- */
+.card {
+  background: linear-gradient(160deg, rgba(43, 22, 40, 0.82), rgba(17, 9, 18, 0.9));
+  border: 1px solid rgba(255, 93, 125, 0.14);
+  backdrop-filter: blur(7px);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+.card:hover { border-color: rgba(255, 93, 125, 0.34); }
+
+.rule-warm {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 93, 125, 0.5) 18%, rgba(246, 179, 82, 0.46) 50%, rgba(169, 139, 245, 0.42) 82%, transparent);
+}
+
+/* ---------- breathing interface ---------- */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.breathe { animation: breathe 7s ease-in-out infinite; }
+
+/* slow meditative breath for whole panels */
+@keyframes breatheSoft {
+  0%, 100% { opacity: 0.85; filter: brightness(0.96); }
+  50% { opacity: 1; filter: brightness(1.06); }
+}
+.breathe-soft { animation: breatheSoft 9s ease-in-out infinite; }
+
+@keyframes glowpulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.glow-pulse { animation: glowpulse 3.2s ease-in-out infinite; }
+
+/* pulsing svg nodes — like heartbeats */
+@keyframes nodepulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.node-pulse { animation: nodepulse 2.8s ease-in-out infinite; }
+
+/* heartbeat scale for accent glyphs */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.12); }
+  34% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  66% { transform: scale(1); }
+}
+.heartbeat { animation: heartbeat 3.4s ease-in-out infinite; }
+
+/* flowing dashed stroke — resonance travelling along a connection */
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.flow { stroke-dasharray: 5 7; animation: flow 1.8s linear infinite; }
+
+/* rise in */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: riseIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* travelling spark along a path (offset-path set inline) */
+@keyframes spark {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* slow drift for soft emotional particles */
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  14% { opacity: 0.7; }
+  100% { transform: translateY(-70px) translateX(24px); opacity: 0; }
+}
+
+::-webkit-scrollbar { width: 10px; background: #0b0610; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b2037, #1f0f1c);
+  border-radius: 5px;
+}
+
+/* language fade on toggle */
+.lang-fade { animation: riseIn 0.45s ease both; }
+
+/* range input — warm rose */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 93, 125, 0.22);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffb1c2;
+  box-shadow: 0 0 12px rgba(255, 93, 125, 0.8);
+  cursor: pointer;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: #ffb1c2;
+  box-shadow: 0 0 12px rgba(255, 93, 125, 0.8);
+  cursor: pointer;
+}
